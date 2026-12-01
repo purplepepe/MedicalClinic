@@ -1,12 +1,14 @@
 package com.maksles.medicalclinic.service;
 
 import com.maksles.medicalclinic.dto.ChangePasswordCommand;
+import com.maksles.medicalclinic.dto.SearchPatientCommand;
 import com.maksles.medicalclinic.dto.UpdatePatientCommand;
 import com.maksles.medicalclinic.dto.CreatePatientCommand;
 import com.maksles.medicalclinic.exception.*;
 import com.maksles.medicalclinic.model.Patient;
 import com.maksles.medicalclinic.model.User;
 import com.maksles.medicalclinic.repository.PatientRepository;
+import com.maksles.medicalclinic.repository.PatientSpecification;
 import com.maksles.medicalclinic.repository.UserRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -28,6 +30,12 @@ public class PatientService {
         return patientRepository.findAll(pageable);
     }
 
+    @Transactional(readOnly = true)
+    public Page<Patient> searchPatients(SearchPatientCommand command, Pageable pageable) {
+        return patientRepository.findAll(PatientSpecification.matches(command), pageable);
+    }
+
+    @Transactional(readOnly = true)
     //wyswietlenie danych konkretnego pacjenta poprzez email
     public Patient getPatient(Long id) {
         return findPatientOrThrow(id);

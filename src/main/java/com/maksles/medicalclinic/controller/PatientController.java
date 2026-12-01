@@ -28,6 +28,12 @@ public class PatientController {
         return PageDto.from(patientService.getPatients(pageable).map(patientMapper::toDto));
     }
 
+    @GetMapping("/search")
+    public PageDto<PatientDto> searchPatients(@ModelAttribute SearchPatientCommand command,
+                                              @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+        return PageDto.from(patientService.searchPatients(command,pageable).map(patientMapper::toDto));
+    }
+
     @GetMapping("/{id}")
     public PatientDto getPatient(@PathVariable Long id) {
         return patientMapper.toDto(patientService.getPatient(id));
@@ -35,8 +41,7 @@ public class PatientController {
 
     // GET /patients/5/visits?page=0&size=20  - umówione wizyty pacjenta
     @GetMapping("/{id}/visits")
-    public PageDto<VisitDto> getPatientVisits(@PathVariable Long id,
-                                              @PageableDefault(size = 20, sort = "startTime") Pageable pageable) {
+    public PageDto<VisitDto> getPatientVisits(@PathVariable Long id, @PageableDefault(size = 20, sort = "startTime") Pageable pageable) {
         return PageDto.from(visitService.getPatientVisits(id, pageable).map(visitMapper::toDto));
     }
 

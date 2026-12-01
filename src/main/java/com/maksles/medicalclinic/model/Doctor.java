@@ -32,7 +32,7 @@ public class Doctor {
     private String lastName;
     private String specialization;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "doctor_facility",
             joinColumns = @JoinColumn(name = "doctor_id"),

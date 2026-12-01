@@ -41,7 +41,7 @@ public class Patient {
     //relacja 1:1 - pacjent ma jedno konto użytkownika
     // FK + UNIQUE = jeden user może należeć tylko do jednego pacjenta
     // brak kaskady: usunięcie pacjenta nie usuwa konta usera
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
