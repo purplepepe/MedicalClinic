@@ -41,6 +41,7 @@ public class Patient {
     //relacja 1:1 - pacjent ma jedno konto użytkownika
     // FK + UNIQUE = jeden user może należeć tylko do jednego pacjenta
     // brak kaskady: usunięcie pacjenta nie usuwa konta usera
+    // LAZY: user jest pobierany tylko gdy jest potrzebny (dociągamy go przez @EntityGraph
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", unique = true)
     private User user;
@@ -73,7 +74,7 @@ public class Patient {
         if (command.newPassword() == null || command.newPassword().isBlank()) {
             throw new ValidationException("New password cannot be empty");
         }
-        if(!this.password.equals(command.oldPassword())) {
+        if (!this.password.equals(command.oldPassword())) {
             throw new InvalidPasswordException();
         }
         if (command.newPassword().equals(command.oldPassword())) {

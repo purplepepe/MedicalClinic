@@ -24,14 +24,14 @@ public class PatientController {
 
     @GetMapping
     public PageDto<PatientDto> getPatients(@PageableDefault(size = 20, sort = "id")
-    Pageable pageable) {
+                                           Pageable pageable) {
         return PageDto.from(patientService.getPatients(pageable).map(patientMapper::toDto));
     }
 
     @GetMapping("/search")
     public PageDto<PatientDto> searchPatients(@ModelAttribute SearchPatientCommand command,
                                               @PageableDefault(size = 20, sort = "id") Pageable pageable) {
-        return PageDto.from(patientService.searchPatients(command,pageable).map(patientMapper::toDto));
+        return PageDto.from(patientService.searchPatients(command, pageable).map(patientMapper::toDto));
     }
 
     @GetMapping("/{id}")

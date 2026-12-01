@@ -4,6 +4,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
+// parametry wyszukiwania z URL - każde pole jest opcjonalne
 public record SearchPatientCommand(
         String email,
         String idCardNo,

@@ -32,6 +32,9 @@ public class Doctor {
     private String lastName;
     private String specialization;
 
+    //Many To Many: lekarz pracuje w wielu placówkach, placówka ma wielu lekarzy
+    // LAZY: placówki pobieramy tylko gdy są potrzebne (@EntityGraph w DoctorRepository)
+    // brak kaskady: placówki są współdzielone, nie wolno ich usuwać ani zapisywać razem z lekarzem
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "doctor_facility",

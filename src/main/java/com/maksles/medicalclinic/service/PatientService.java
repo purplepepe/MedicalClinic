@@ -35,8 +35,8 @@ public class PatientService {
         return patientRepository.findAll(PatientSpecification.matches(command), pageable);
     }
 
+    // wyświetlanie danych konkretnego pacjenta po id
     @Transactional(readOnly = true)
-    //wyswietlenie danych konkretnego pacjenta poprzez email
     public Patient getPatient(Long id) {
         return findPatientOrThrow(id);
     }

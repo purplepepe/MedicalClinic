@@ -12,7 +12,8 @@ import java.util.List;
 
 public final class PatientSpecification {
 
-    private PatientSpecification(){
+    //dynamiczne zapytanie (Criteria API) - dokładamy tylko te warunki, które przeszły w URL
+    private PatientSpecification() {
     }
 
     public static Specification<Patient> matches(SearchPatientCommand command) {
@@ -26,12 +27,14 @@ public final class PatientSpecification {
             if (command.birthday() != null) {
                 predicates.add(cb.equal(root.get("birthday"), command.birthday()));
             }
+            //brak filtrów = and() bez warunków = wszyscy pacjenci
             return cb.and(predicates.toArray(new Predicate[0]));
         };
     }
 
-    // LIKE %wartoŚĆ% bez względu na wielkość liter, puste parametry pomijamy
-    private static void addContains(List<Predicate> predicates, Root<Patient> root, CriteriaBuilder cb, String field, String value) {
+    // LIKE %wartość% bez względu na wielkość liter, puste parametry pomijamy
+    private static void addContains(List<Predicate> predicates, Root<Patient> root, CriteriaBuilder cb,
+                                    String field, String value) {
         if (value == null || value.isBlank()) {
             return;
         }

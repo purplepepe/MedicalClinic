@@ -24,11 +24,13 @@ public class Visit {
 
     // Many To One: wiele wizyt należy do jednego lekarza; Visit jest właścicielem relacji (ma kolumnę doctor_id)
     // LAZY: lekarz nie jest wczytywany, dopóki go nie potrzebujemy
+    // brak kaskady: usunięcie wizyty nie może usuwać lekarza
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "doctor_id", nullable = false)
     private Doctor doctor;
 
     // Many To One: pacjent może mieć wiele wizyt; null = wizyta jeszcze wolna
+    // brak kaskady: usunięcie wizyty nie może usuwać pacjenta
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id")
     private Patient patient;
