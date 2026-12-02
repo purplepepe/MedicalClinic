@@ -1,0 +1,57 @@
+databaseChangeLog:
+  # 1. tabela userów
+  - changeSet:
+      id: 002-create-users-table
+      author: maksymilian
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_users
+                    nullable: false
+              - column:
+                  name: username
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_users_username
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+  # 2. kolumna user_id w pacjentach; UNIQUE = jeden user należy tylko do jednego pacjenta (relacja 1:1)
+  - changeSet:
+      id: 002-add-user-id-to-patients
+      author: maksymilian
+      changes:
+        - addColumn:
+            tableName: patients
+            columns:
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    unique: true
+                    uniqueConstraintName: uk_patients_user_id
+
+  # 3. klucz obcy patients.user_id -> users.id
+  # brak onDelete CASCADE: usunięcie usera nie może po cichu usuwać pacjenta (tak jak brak kaskady w encji)
+  - changeSet:
+      id: 002-add-patients-user-fk
+      author: maksymilian
+      changes:
+        - addForeignKeyConstraint:
+            constraintName: fk_patients_user
+            baseTableName: patients
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
