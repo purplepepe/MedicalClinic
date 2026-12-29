@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-patients-table.yaml
+      relativeToChangelogFile: true
+  - include:
+     file: changes/002-create-users-table-and-patient-fk.yaml
+     relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-doctors-facilities-visits.yaml
+      relativeToChangelogFile: true
